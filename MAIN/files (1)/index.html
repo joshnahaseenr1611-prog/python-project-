@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Cart Analyzer 🛒</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🛒</span>
+        <span class="logo-text">SmartCart</span>
+      </div>
+      <nav class="header-nav">
+        <a href="#">Home</a>
+        <a href="#">History</a>
+        <a href="#">About</a>
+      </nav>
+      <button class="dark-toggle" id="darkToggle" title="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✨ Price Comparison Engine</div>
+      <h1 class="hero-title">Smart Cart<br/><span class="hero-accent">Analyzer</span> 🛒</h1>
+      <p class="hero-sub">Compare prices instantly across Amazon, Flipkart & Myntra.<br/>Find the best deal in seconds.</p>
+
+      <!-- SEARCH BOX -->
+      <div class="search-wrapper">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search for a product e.g. iPhone 15, Sony Headphones..."
+            autocomplete="off"
+          />
+          <button class="scan-btn" id="scanBtn" title="Voice Search">🎙️</button>
+        </div>
+        <button class="compare-btn" id="compareBtn">
+          <span class="btn-text">Compare Now</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+
+      <!-- TRENDING -->
+      <div class="trending">
+        <span class="trending-label">Trending:</span>
+        <button class="chip" onclick="setSearch('iPhone 15 Pro')">iPhone 15 Pro</button>
+        <button class="chip" onclick="setSearch('Sony WH-1000XM5')">Sony Headphones</button>
+        <button class="chip" onclick="setSearch('Samsung Galaxy S24')">Samsung S24</button>
+        <button class="chip" onclick="setSearch('MacBook Air M3')">MacBook Air M3</button>
+      </div>
+    </div>
+
+    <!-- FLOATING PLATFORM PILLS -->
+    <div class="platform-pills">
+      <div class="pill pill-amazon">amazon</div>
+      <div class="pill pill-flipkart">flipkart</div>
+      <div class="pill pill-myntra">myntra</div>
+    </div>
+  </section>
+
+  <!-- ===== RESULTS SECTION ===== -->
+  <section class="results-section" id="resultsSection" style="display:none;">
+    <div class="results-inner">
+
+      <!-- Summary Bar -->
+      <div class="summary-bar" id="summaryBar">
+        <div class="summary-product" id="summaryProduct"></div>
+        <div class="summary-badges" id="summaryBadges"></div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="cards-grid" id="cardsGrid"></div>
+
+      <!-- Price Chart -->
+      <div class="chart-section">
+        <h3 class="chart-title">Price Comparison Chart</h3>
+        <div class="chart-wrapper" id="chartWrapper"></div>
+      </div>
+
+      <!-- New Search -->
+      <div class="new-search-bar">
+        <button class="new-search-btn" onclick="resetSearch()">← New Search</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== LOADING OVERLAY ===== -->
+  <div class="loading-overlay" id="loadingOverlay" style="display:none;">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p class="loading-text">Scanning platforms...</p>
+      <div class="loading-steps" id="loadingSteps">
+        <div class="step" id="step1">🔍 Searching Amazon</div>
+        <div class="step" id="step2">🔍 Searching Flipkart</div>
+        <div class="step" id="step3">🔍 Searching Myntra</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ERROR TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-section" id="howSection">
+    <div class="how-inner">
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps-row">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">🔎</div>
+          <h4>Search Product</h4>
+          <p>Type any product name or use voice search to find what you need.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">⚡</div>
+          <h4>Instant Compare</h4>
+          <p>We fetch real-time prices from Amazon, Flipkart & Myntra simultaneously.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">🏆</div>
+          <h4>Best Deal Found</h4>
+          <p>We highlight the cheapest, fastest, and best overall option for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>© 2025 Smart Cart Analyzer · Built with ❤️ · Prices are simulated for demo</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Cart Analyzer 🛒</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🛒</span>
+        <span class="logo-text">SmartCart</span>
+      </div>
+      <nav class="header-nav">
+        <a href="#" onclick="showHome(); return false;" id="navHome" class="nav-active">Home</a>
+        <a href="#" onclick="showHistory(); return false;" id="navHistory">History</a>
+        <a href="#" onclick="showAbout(); return false;" id="navAbout">About</a>
+      </nav>
+      <button class="dark-toggle" id="darkToggle" title="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✨ Price Comparison Engine</div>
+      <h1 class="hero-title">Smart Cart<br/><span class="hero-accent">Analyzer</span> 🛒</h1>
+      <p class="hero-sub">Compare prices instantly across Amazon, Flipkart & Myntra.<br/>Find the best deal in seconds.</p>
+
+      <!-- SEARCH BOX -->
+      <div class="search-wrapper">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search for a product e.g. iPhone 15, Sony Headphones..."
+            autocomplete="off"
+          />
+          <button class="scan-btn" id="scanBtn" title="Voice Search">🎙️</button>
+        </div>
+        <button class="compare-btn" id="compareBtn">
+          <span class="btn-text">Compare Now</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+
+      <!-- TRENDING -->
+      <div class="trending">
+        <span class="trending-label">Trending:</span>
+        <button class="chip" onclick="setSearch('iPhone 15 Pro')">iPhone 15 Pro</button>
+        <button class="chip" onclick="setSearch('Sony WH-1000XM5')">Sony Headphones</button>
+        <button class="chip" onclick="setSearch('Samsung Galaxy S24')">Samsung S24</button>
+        <button class="chip" onclick="setSearch('MacBook Air M3')">MacBook Air M3</button>
+      </div>
+    </div>
+
+    <!-- FLOATING PLATFORM PILLS -->
+    <div class="platform-pills">
+      <div class="pill pill-amazon">amazon</div>
+      <div class="pill pill-flipkart">flipkart</div>
+      <div class="pill pill-myntra">myntra</div>
+    </div>
+  </section>
+
+  <!-- ===== RESULTS SECTION ===== -->
+  <section class="results-section" id="resultsSection" style="display:none;">
+    <div class="results-inner">
+
+      <!-- Summary Bar -->
+      <div class="summary-bar" id="summaryBar">
+        <div class="summary-product" id="summaryProduct"></div>
+        <div class="summary-badges" id="summaryBadges"></div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="cards-grid" id="cardsGrid"></div>
+
+      <!-- Price Chart -->
+      <div class="chart-section">
+        <h3 class="chart-title">Price Comparison Chart</h3>
+        <div class="chart-wrapper" id="chartWrapper"></div>
+      </div>
+
+      <!-- New Search -->
+      <div class="new-search-bar">
+        <button class="new-search-btn" onclick="resetSearch()">← New Search</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== LOADING OVERLAY ===== -->
+  <div class="loading-overlay" id="loadingOverlay" style="display:none;">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p class="loading-text">Scanning platforms...</p>
+      <div class="loading-steps" id="loadingSteps">
+        <div class="step" id="step1">🔍 Searching Amazon</div>
+        <div class="step" id="step2">🔍 Searching Flipkart</div>
+        <div class="step" id="step3">🔍 Searching Myntra</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ERROR TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-section" id="howSection">
+    <div class="how-inner">
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps-row">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">🔎</div>
+          <h4>Search Product</h4>
+          <p>Type any product name or use voice search to find what you need.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">⚡</div>
+          <h4>Instant Compare</h4>
+          <p>We fetch real-time prices from Amazon, Flipkart & Myntra simultaneously.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">🏆</div>
+          <h4>Best Deal Found</h4>
+          <p>We highlight the cheapest, fastest, and best overall option for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HISTORY PAGE ===== -->
+  <section class="page-section" id="historySection" style="display:none;">
+    <div class="page-inner">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">🕐 Search History</h2>
+          <p class="page-sub">Your recent product comparisons</p>
+        </div>
+        <button class="clear-btn" id="clearHistoryBtn" onclick="clearHistory()">🗑️ Clear All</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+      <div id="historyEmpty" class="empty-state" style="display:none;">
+        <div class="empty-icon">📭</div>
+        <h3>No searches yet</h3>
+        <p>Your comparison history will appear here after you search for products.</p>
+        <button class="compare-btn" style="margin-top:1.5rem;" onclick="showHome()">
+          <span class="btn-text">Start Comparing</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT PAGE ===== -->
+  <section class="page-section" id="aboutSection" style="display:none;">
+    <div class="page-inner">
+      <div class="about-hero">
+        <div class="about-logo">🛒</div>
+        <h2 class="page-title">Smart Cart Analyzer</h2>
+        <p class="page-sub">Your intelligent shopping companion</p>
+        <div class="version-badge">v1.0.0</div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-card-icon">🎯</div>
+          <h4>Our Mission</h4>
+          <p>Help shoppers in India make smarter purchase decisions by comparing prices across top e-commerce platforms instantly — saving time and money.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">⚡</div>
+          <h4>How It Works</h4>
+          <p>Enter any product name and our engine fetches prices from Amazon, Flipkart & Myntra simultaneously, then ranks them by price, delivery speed, and overall value.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🔒</div>
+          <h4>Privacy First</h4>
+          <p>Your search history is stored only in your browser's local storage. We never collect or share your personal data with third parties.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🛠️</div>
+          <h4>Tech Stack</h4>
+          <p>Built with HTML5, CSS3, Vanilla JavaScript on the frontend and Python Flask on the backend. Lightweight, fast, and open source.</p>
+        </div>
+      </div>
+
+      <div class="platforms-showcase">
+        <h3 class="section-label">Supported Platforms</h3>
+        <div class="platform-showcase-row">
+          <div class="showcase-card">
+            <div class="showcase-dot dot-amazon"></div>
+            <span class="showcase-name">Amazon India</span>
+            <span class="showcase-tag">🛒 Widest Selection</span>
+          </div>
+          <div class="showcase-card">
+            <div class="showcase-dot dot-flipkart"></div>
+            <span class="showcase-name">Flipkart</span>
+            <span class="showcase-tag">🏪 Best Electronics</span>
+          </div>
+          <div class="showcase-card">
+            <div class="showcase-dot dot-myntra"></div>
+            <span class="showcase-name">Myntra</span>
+            <span class="showcase-tag">👗 Fashion Leader</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="badge-legend">
+        <h3 class="section-label">Badge Guide</h3>
+        <div class="legend-row">
+          <div class="legend-item">
+            <span class="badge badge-green">💚 Cheapest</span>
+            <p>The platform with the lowest price for your product.</p>
+          </div>
+          <div class="legend-item">
+            <span class="badge badge-blue">⚡ Fastest</span>
+            <p>The platform offering the quickest delivery time.</p>
+          </div>
+          <div class="legend-item">
+            <span class="badge badge-gold">🏆 Best Overall</span>
+            <p>Weighted score combining price (50%), rating (30%) and delivery speed (20%).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <span class="disclaimer-icon">⚠️</span>
+        <p><strong>Disclaimer:</strong> Prices shown are simulated for demonstration purposes. Actual prices may vary. Always verify on the platform before purchase.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>© 2025 Smart Cart Analyzer · Built with ❤️ · Prices are simulated for demo</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
